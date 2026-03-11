@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-pegalaunchpad",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node for Pega Launchpad — manage cases, assignments, attachments, pulse messages, users, and AI agents via the Pega DX API.",
 	"keywords": [
 		"n8n-community-node-package",
@@ -30,14 +30,16 @@
 		"dev": "n8n-node dev",
 		"lint": "n8n-node lint",
 		"lint:fix": "n8n-node lint --fix",
-		"prepublishOnly": "n8n-node build"
+		"prepublishOnly": "n8n-node build && n8n-node lint"
 	},
 	"files": [
-		"dist"
+		"dist",
+		"index.js",
+		"!dist/package.json",
+		"!dist/tsconfig.tsbuildinfo"
 	],
 	"n8n": {
 		"n8nNodesApiVersion": 1,
-		"strict": true,
 		"credentials": [
 			"dist/credentials/PegalaunchpadOAuth2Api.credentials.js"
 		],
