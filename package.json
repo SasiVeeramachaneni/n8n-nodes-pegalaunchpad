@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-pegalaunchpad",
-	"version": "0.1.2",
+	"version": "0.1.3",
 	"description": "n8n community node for Pega Launchpad — manage cases, assignments, attachments, pulse messages, users, and AI agents via the Pega DX API.",
 	"keywords": [
 		"n8n-community-node-package",
