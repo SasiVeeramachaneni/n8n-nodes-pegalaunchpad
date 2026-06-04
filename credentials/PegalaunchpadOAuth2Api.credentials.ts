@@ -1,4 +1,4 @@
-import type { ICredentialTestRequest, ICredentialType, INodeProperties } from 'n8n-workflow';
+import type { ICredentialType, INodeProperties } from 'n8n-workflow';
 
 export class PegalaunchpadOAuth2Api implements ICredentialType {
 	name = 'pegalaunchpadOAuth2Api';
@@ -12,28 +12,7 @@ export class PegalaunchpadOAuth2Api implements ICredentialType {
 	documentationUrl =
 		'https://docs.pega.com/bundle/launchpad/page/platform/launchpad/configure-oauth2-authentication-profile.html';
 
-	// Validate the credential by making a lightweight request to the
-	// Pega DX API.  The assignments endpoint returns quickly and
-	// confirms that the OAuth2 token is valid.
-	test: ICredentialTestRequest = {
-		request: {
-			baseURL: '={{$credentials.baseUrl}}',
-			url: '/dx/api/application/v2/assignments',
-			method: 'GET',
-		},
-	};
-
 	properties: INodeProperties[] = [
-		{
-			displayName: 'Base URL',
-			name: 'baseUrl',
-			type: 'string',
-			default: '',
-			placeholder: 'https://your-pega-domain.com',
-			required: true,
-			description:
-				'The base URL of your Pega Launchpad instance (without trailing slash). Used for credential validation.',
-		},
 		{
 			displayName: 'Grant Type',
 			name: 'grantType',
